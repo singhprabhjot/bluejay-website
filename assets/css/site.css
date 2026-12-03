@@ -654,6 +654,55 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 
 .sms-consent a { text-decoration: underline; }
 
+/* The apply form's opt-in: a box of its own with a plain one-line ask, so
+   applicants see it — red until ticked, green once ticked. Never pre-checked
+   (see the note in apply.html). */
+.sms-consent-card {
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #e5484d;
+  border-radius: 12px;
+  background: #fff1f1;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sms-consent-card .sms-consent-lead { color: #b42318; }
+
+.sms-consent-card:has(input:checked) {
+  border-color: #1a7f4e;
+  background: #ecf8f1;
+}
+
+.sms-consent-card:has(input:checked) .sms-consent-lead { color: #14653e; }
+
+.sms-consent-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #1a7f4e;
+  cursor: pointer;
+}
+
+.sms-consent-body { min-width: 0; }
+
+.sms-consent-lead {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sms-consent-sub {
+  margin: 4px 0 10px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.sms-consent-fine { margin: 0; font-size: 0.75rem; line-height: 1.55; color: var(--muted); }
+
 .form-status { margin-top: 14px; font-weight: 600; }
 .form-status.ok { color: #1a7f4e; }
 .form-status.err { color: #c2403a; }
