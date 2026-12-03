@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
-  <link href="assets/css/site.css?v=20261029" rel="stylesheet" />
+  <link href="assets/css/site.css?v=20261202" rel="stylesheet" />
 </head>
 
 <body>
@@ -88,9 +88,16 @@
               <label for="company">Company</label>
               <input type="text" name="company" id="company" tabindex="-1" autocomplete="off" />
             </div>
-            <div class="sms-consent">
-              <input type="checkbox" name="sms_consent" id="sms_consent" value="yes" aria-describedby="sms-consent-text" />
-              <label for="sms_consent" id="sms-consent-text"><strong>SMS consent (optional):</strong> By opting in for text messages, you agree to receive SMS messages containing account notifications and hiring and application-related updates from Bluejay Delivery LLC at the number provided. Message frequency may vary. Standard message and data rates may apply. Reply STOP to opt out. Reply HELP for assistance. SMS consent is optional and is not a condition of submitting an application or of employment. Mobile phone numbers and SMS consent are not shared with third parties or affiliates for marketing or promotional purposes. View our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a> for more information.</label>
+            <!-- Never pre-check this box: privacy.html §4 and terms.html §5 say it is
+                 unchecked by default, and carriers refuse texting registrations whose
+                 opt-in box is pre-checked. Make it easy to see, not pre-ticked. -->
+            <div class="sms-consent sms-consent-card">
+              <input type="checkbox" name="sms_consent" id="sms_consent" value="yes" aria-describedby="sms-consent-sub sms-consent-text" />
+              <div class="sms-consent-body">
+                <label for="sms_consent" class="sms-consent-lead">Text me updates about my application <span class="sms-consent-optional">(optional)</span></label>
+                <p id="sms-consent-sub" class="sms-consent-sub">Get interview times and next steps by text at the phone number above.</p>
+                <p id="sms-consent-text" class="sms-consent-fine"><strong>SMS consent (optional):</strong> By opting in for text messages, you agree to receive SMS messages containing account notifications and hiring and application-related updates from Bluejay Delivery LLC at the number provided. Message frequency may vary. Standard message and data rates may apply. Reply STOP to opt out. Reply HELP for assistance. SMS consent is optional and is not a condition of submitting an application or of employment. Mobile phone numbers and SMS consent are not shared with third parties or affiliates for marketing or promotional purposes. View our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a> for more information.</p>
+              </div>
             </div>
             <button type="submit" class="btn btn-primary">Submit Application</button>
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
